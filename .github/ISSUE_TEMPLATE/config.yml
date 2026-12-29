@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Guía de Usuario (BOLA-Auditor Desktop)"
+    url: "https://github.com/brais21/bola-auditor-releases/blob/main/docs/USER_GUIDE.md"
+    about: "Instalación en Windows, configuración de ScopeGuard, BYOK y solución de problemas."
+  - name: "Discussions (Feedback general y dudas)"
+    url: "https://github.com/brais21/bola-auditor-releases/discussions"
+    about: "Preguntas generales, casos de uso, sugerencias y conversación con la comunidad."

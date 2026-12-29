@@ -1,0 +1,97 @@
+name: "Bug Report"
+description: "Reporta un fallo técnico en BOLA-Auditor Desktop (instalación, arranque, scope, auditoría, UI o exportación)."
+title: "[BUG] "
+labels:
+  - "bug"
+  - "beta-v2.0.0-rc1"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudarnos a pulir **BOLA-Auditor Desktop v2.0.0-rc1**.
+        **Importante:** nunca pegues capturas `.har` reales, tokens, cookies, API keys ni datos personales de clientes.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: "Versión de BOLA-Auditor"
+      description: "Indica la versión instalada (por defecto `v2.0.0-rc1`)."
+      value: "v2.0.0-rc1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows_version
+    attributes:
+      label: "Versión de Windows"
+      options:
+        - "Windows 11 x64"
+        - "Windows 10 x64"
+        - "Windows Server (x64)"
+        - "Otro / VM / Sandbox"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "¿Dónde ocurrió el problema?"
+      options:
+        - "Instalación"
+        - "Arranque"
+        - "Scope"
+        - "Auditoría"
+        - "UI"
+        - "Exportación"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: byok_provider
+    attributes:
+      label: "Proveedor BYOK utilizado"
+      options:
+        - "Google Gemini"
+        - "OpenAI"
+        - "Anthropic"
+        - "Ninguno (fallo previo al análisis)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Pasos para reproducir"
+      description: "Describe la secuencia exacta para reproducir el fallo."
+      placeholder: |
+        1. Abrir BOLA-Auditor Desktop
+        2. Ir a ...
+        3. Hacer clic en ...
+        4. Observar el error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Comportamiento esperado"
+      description: "¿Qué debería haber ocurrido?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Fragmento anonimizado de bola-auditor.log (opcional)"
+      description: "Solo las líneas relevantes en `%LOCALAPPDATA%\\BOLA-Auditor\\logs\\bola-auditor.log` tras revisar y anonimizar cualquier host o dato sensible."
+      render: json
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: "Revisión de privacidad (obligatoria)"
+      options:
+        - label: "Confirmo que he revisado cualquier fragmento de `bola-auditor.log` o captura adjunta y NO contiene datos de clientes, tokens, cookies, API keys ni hosts confidenciales."
+          required: true

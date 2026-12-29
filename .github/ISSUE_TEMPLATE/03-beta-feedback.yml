@@ -1,0 +1,68 @@
+name: "Beta Feedback"
+description: "Cuéntanos cómo fue tu experiencia en los primeros 5 minutos y qué funciones Pro te aportarían más valor."
+title: "[FEEDBACK] "
+labels:
+  - "feedback"
+  - "beta-v2.0.0-rc1"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por probar **BOLA-Auditor Desktop v2.0.0-rc1**!
+        Tu feedback directo guía la hoja de ruta hacia la versión comercial `v2.0` (GA).
+
+  - type: dropdown
+    id: time_to_first_finding
+    attributes:
+      label: "Tiempo hasta el primer hallazgo (o primera auditoría completada)"
+      options:
+        - "Menos de 5 minutos"
+        - "Entre 5 y 15 minutos"
+        - "Entre 15 y 30 minutos"
+        - "Más de 30 minutos"
+        - "No logré completar una auditoría"
+    validations:
+      required: true
+
+  - type: textarea
+    id: first_5_min_friction
+    attributes:
+      label: "Principal fricción en los primeros 5 minutos"
+      description: "¿Qué te resultó confuso, lento o mejorable al instalar, configurar ScopeGuard/BYOK o subir capturas HAR?"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: top_pro_feature
+    attributes:
+      label: "¿Qué funcionalidad Pro pagarías primero?"
+      options:
+        - "Burp XML (ingesta directa)"
+        - "GraphQL (auditoría completa)"
+        - "White-Label / SARIF (exportación HTML/PDF/SARIF)"
+        - "Créditos Gestionados (sin API Key propia)"
+        - "Seguimiento de regresiones / Integraciones (Jira, GitHub, Slack)"
+        - "Ninguna por ahora"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rating
+    attributes:
+      label: "Valoración general de la beta (1–5)"
+      options:
+        - "5 — Excelente, lo usaría en mis auditorías"
+        - "4 — Muy bien, con pequeños ajustes"
+        - "3 — Correcto, pero le falta pulido"
+        - "2 — Necesita mejoras importantes"
+        - "1 — No me resultó útil todavía"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra_comments
+    attributes:
+      label: "Comentarios o ideas adicionales (opcional)"
+      description: "Cualquier otra sugerencia de UX, integraciones o casos de uso que quieras compartir."
+    validations:
+      required: false

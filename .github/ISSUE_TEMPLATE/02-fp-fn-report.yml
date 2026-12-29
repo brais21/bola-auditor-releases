@@ -1,0 +1,122 @@
+name: "Reporte de Falso Positivo / Falso Negativo (FP/FN)"
+description: "Ayúdanos a mejorar la precisión del motor diferencial reportando un FP o FN anonimizado."
+title: "[FP/FN] "
+labels:
+  - "accuracy"
+  - "beta-v2.0.0-rc1"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este es el feedback más valioso para mejorar el motor de **BOLA-Auditor**.
+        **Nunca compartas tráfico real ni identificadores de clientes.** Usa rutas y estructuras anonimizadas (ej. `/api/orders/{id}`).
+
+  - type: dropdown
+    id: api_type
+    attributes:
+      label: "Tipo de API"
+      options:
+        - "REST"
+        - "GraphQL"
+        - "Mixta (REST + GraphQL)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: "Tipo de fallo detectado"
+      options:
+        - "Falso Positivo (FP) — marcado VULNERABLE pero es seguro"
+        - "Falso Negativo (FN) — marcado SECURE/NEEDS_REVIEW pero es vulnerable"
+        - "Clasificación OWASP incorrecta (ej. BOLA vs. BFLA)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: verdict_given
+    attributes:
+      label: "Veredicto devuelto por BOLA-Auditor"
+      options:
+        - "VULNERABLE"
+        - "SECURE"
+        - "NEEDS_REVIEW"
+        - "SKIPPED"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: verdict_expected
+    attributes:
+      label: "Veredicto esperado"
+      options:
+        - "VULNERABLE"
+        - "SECURE"
+        - "NEEDS_REVIEW"
+        - "SKIPPED"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: byok_provider
+    attributes:
+      label: "Proveedor / modelo BYOK usado"
+      options:
+        - "Google Gemini"
+        - "OpenAI"
+        - "Anthropic"
+        - "Otro"
+    validations:
+      required: true
+
+  - type: input
+    id: endpoint_pattern
+    attributes:
+      label: "Estructura del endpoint anonimizada"
+      description: "Usa placeholders genéricos (no el dominio ni IDs reales del cliente)."
+      placeholder: "Ej.: GET /api/v1/orders/{id}  o  POST /graphql#updateProfile"
+    validations:
+      required: true
+
+  - type: input
+    id: http_statuses
+    attributes:
+      label: "Códigos HTTP (baseline vs. test)"
+      description: "Código obtenido con el actor propietario frente al actor probador."
+      placeholder: "Ej.: 200 -> 200   o   200 -> 403   o   204 -> 204"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: volatile_or_soft_errors
+    attributes:
+      label: "¿Hay campos volátiles o soft-errors en la respuesta?"
+      description: "Ej.: timestamps, request_id, nonces, o respuestas HTTP 200 que contienen `{\"error\": \"denied\"}`."
+      options:
+        - "Sí — campos volátiles (timestamp, request_id, nonce, etc.)"
+        - "Sí — soft-error (HTTP 200 con mensaje de error/denegación en el cuerpo)"
+        - "Sí — ambos (campos volátiles y soft-error)"
+        - "No"
+        - "No estoy seguro/a"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Contexto adicional anonimizado"
+      description: "Describe brevemente qué diferencias existen entre la respuesta baseline y la respuesta test (campos expuestos, envelope JSON, paginación, etc.)."
+      placeholder: |
+        - Rol propietario (baseline): user_a
+        - Rol probador (test): user_b
+        - Diferencia clave observada: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: "Confirmación de anonimización"
+      options:
+        - label: "Confirmo que el endpoint y el contexto están completamente anonimizados y no exponen dominios privados, tokens ni datos reales."
+          required: true
