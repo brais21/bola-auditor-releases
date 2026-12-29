@@ -109,8 +109,6 @@ Todo el análisis de tráfico y la persistencia ocurren exclusivamente en tu equ
 
 Descarga el instalador **`BOLA-Auditor_2.0.0_x64-setup.exe`** (`44,582,035 bytes` / `42.52 MB`) desde la sección de **[GitHub Releases](https://github.com/brais21/bola-auditor-releases/releases)**.
 
-> **Análisis de VirusTotal:** `https://www.virustotal.com/gui/file/bf6542495ab28b9c88ca79638ba159c33a5c2eea55e948be6c9e4738c7bdc8d3`
-
 Verifica siempre la integridad del archivo descargado en PowerShell antes de ejecutarlo y comprueba que coincide exactamente con [`SHA256SUMS.txt`](SHA256SUMS.txt):
 
 ```powershell
@@ -123,20 +121,34 @@ Hash `SHA-256` oficial publicado para `v2.0.0-rc1`:
 bf6542495ab28b9c88ca79638ba159c33a5c2eea55e948be6c9e4738c7bdc8d3  BOLA-Auditor_2.0.0_x64-setup.exe
 ```
 
-### Aviso sobre Windows SmartScreen
+### Transparencia sobre Windows SmartScreen y VirusTotal
 
-Esta build beta (`v2.0.0-rc1`) **aún no cuenta con firma digital Authenticode** (planificada antes de GA pública). Por ello, Windows Defender SmartScreen puede mostrar *"Windows protegió su PC / Editor desconocido"*.
+Esta build beta (`v2.0.0-rc1`) **aún no cuenta con firma digital Authenticode** (prevista con Azure Artifact Signing antes de GA pública). Por ello, Windows Defender SmartScreen puede mostrar *"Windows protegió su PC / Editor desconocido"*.
 
-Solo si el hash `SHA-256` anterior coincide carácter a carácter, puedes continuar pulsando **Más información → Ejecutar de todas formas**.
+En el [informe público de VirusTotal](https://www.virustotal.com/gui/file/bf6542495ab28b9c88ca79638ba159c33a5c2eea55e948be6c9e4738c7bdc8d3) figuran **`2/63` detecciones** basadas en clasificadores heurísticos / *machine learning*:
+
+- **Microsoft:** `Trojan:Win32/Wacatac.B!ml`
+- **Trapmine:** `Suspicious.low.ml.score`
+
+Los **`61/63` motores restantes** (incluidos BitDefender, CrowdStrike Falcon, Avast, AVG y Elastic) no reportan detecciones. Estas alertas ML junto con las etiquetas `overlay` y `obfuscated` suelen producirse en instaladores NSIS que empaquetan binarios compilados con Nuitka sin firma de código.
+
+Si quieres evaluarlo con total tranquilidad mientras se añade la firma Authenticode:
+
+1. Verifica que el hash `SHA-256` local coincide carácter a carácter con el publicado arriba.
+2. Si lo prefieres, pruébalo primero dentro de **Windows Sandbox** (sin acceso a tus datos ni red interna).
+3. Ten en cuenta que, al figurar `Wacatac.B!ml`, Microsoft Defender puede poner en cuarentena o bloquear la ejecución del instalador sin firma; puedes añadir una exclusión temporal solo bajo tu criterio o esperar a la build firmada de GA. En SmartScreen, el aviso se omite mediante **Más información → Ejecutar de todas formas**.
 
 ---
 
 ## Capturas de pantalla
 
-> *Pendiente de adjuntar capturas reales antes de la publicación final de la release.*
+### Grafo Semántico (`Rol → Endpoint → Entidad`)
 
-- `assets/screenshot_graph.png` — Vista del **Grafo Semántico** (`Rol → Endpoint → Entidad`).
-- `assets/screenshot_findings.png` — Vista de **Hallazgos y Diff Diferencial** redactado.
+![Vista del Grafo Semántico en BOLA-Auditor Desktop](assets/screenshot_graph.png)
+
+### Hallazgos y Diff Diferencial redactado
+
+![Vista de Hallazgos y Diff Diferencial en BOLA-Auditor Desktop](assets/screenshot_findings.png)
 
 ---
 
